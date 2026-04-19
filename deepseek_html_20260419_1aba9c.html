@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Приглашение на свадьбу | Екатерина & Кирилл</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f7f2eb;
+            font-family: 'Segoe UI', 'Georgia', 'Times New Roman', serif;
+            color: #2e2a28;
+            line-height: 1.45;
+            padding: 20px 0 40px;
+        }
+
+        .wedding-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.08);
+        }
+
+        /* ДВЕ КОЛОНКИ: ФОТО СЛЕВА / ТЕКСТ+ТАЙМЕР СПРАВА */
+        .hero-split {
+            display: flex;
+            flex-wrap: wrap;
+            background: #fff;
+        }
+
+        .hero-photo {
+            flex: 1.2;
+            min-width: 200px;
+        }
+
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-content {
+            flex: 1;
+            padding: 40px 30px;
+            background: #fffaf5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-sub {
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #aa7a64;
+            font-weight: 500;
+        }
+
+        .hero-names {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin: 12px 0;
+            color: #4f2f23;
+            line-height: 1.2;
+        }
+
+        .hero-names span {
+            font-size: 1.5rem;
+            font-weight: 400;
+            display: inline-block;
+            margin: 0 6px;
+        }
+
+        .hero-date {
+            background: #f0e2d8;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            margin: 15px 0 20px;
+            color: #4f2f23;
+            font-weight: 500;
+        }
+
+        .timer-grid {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+        .timer-item {
+            background: white;
+            border-radius: 16px;
+            padding: 8px 12px;
+            min-width: 65px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+            border: 1px solid #f0e2d8;
+        }
+        .timer-number {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #aa7a64;
+        }
+        .timer-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: #8b6b5c;
+        }
+
+        .btn-calendar {
+            background: #aa7a64;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 40px;
+            margin-top: 15px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: white;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        /* общие секции */
+        .section {
+            padding: 35px 28px;
+            border-bottom: 1px solid #f0e2d8;
+        }
+        .section-title {
+            font-size: 1.7rem;
+            font-weight: 400;
+            text-align: center;
+            color: #aa7a64;
+            margin-bottom: 25px;
+        }
+        .greeting-text {
+            text-align: center;
+            font-size: 1rem;
+            background: #fef9f4;
+            padding: 20px;
+            border-radius: 28px;
+        }
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .timeline-item {
+            display: flex;
+            gap: 20px;
+            border-left: 2px solid #e7cdbd;
+            padding-left: 18px;
+        }
+        .timeline-time {
+            font-weight: 700;
+            font-size: 1.2rem;
+            min-width: 70px;
+            color: #aa7a64;
+        }
+        .color-palette {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .color-dot {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 22px;
+        }
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 8px;
+        }
+        .radio-group label, .checkbox-group label {
+            font-weight: normal;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        input[type="text"], input[type="email"], select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2cfc2;
+            border-radius: 60px;
+            font-family: inherit;
+        }
+        .submit-btn {
+            background: #aa7a64;
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 0.75rem;
+            background: #faf3ec;
+            color: #9c7b6b;
+        }
+
+        @media (max-width: 650px) {
+            .hero-split {
+                flex-direction: column;
+            }
+            .hero-photo {
+                max-height: 350px;
+            }
+            .hero-content {
+                padding: 30px 20px;
+            }
+            .hero-names {
+                font-size: 2rem;
+            }
+            .timeline-item {
+                flex-direction: column;
+                gap: 5px;
+                border-left: none;
+                padding-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="wedding-card">
+    <!-- Слева фото, справа текст + таймер -->
+    <div class="hero-split">
+        <div class="hero-photo">
+            <!-- ЗАМЕНИТЕ ССЫЛКУ НА ВАШЕ ФОТО -->
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format" alt="Фото жениха и невесты">
+        </div>
+        <div class="hero-content">
+            <div class="hero-sub">невеста</div>
+            <div class="hero-names">
+                ЕКАТЕРИНА <span>&</span> КИРИЛЛ
+            </div>
+            <div class="hero-sub">жених</div>
+            <div class="hero-date">07 августа 2026 · ЖДЕМ ВАС</div>
+            
+            <div class="timer-grid" id="timerGrid">
+                <div class="timer-item"><div class="timer-number" id="days">00</div><div class="timer-label">ДНЕЙ</div></div>
+                <div class="timer-item"><div class="timer-number" id="hours">00</div><div class="timer-label">ЧАСОВ</div></div>
+                <div class="timer-item"><div class="timer-number" id="minutes">00</div><div class="timer-label">МИНУТ</div></div>
+                <div class="timer-item"><div class="timer-number" id="seconds">00</div><div class="timer-label">СЕКУНД</div></div>
+            </div>
+            <button class="btn-calendar" onclick="alert('Событие добавлено в календарь')">➕ Добавить в календарь</button>
+        </div>
+    </div>
+
+    <!-- Приветствие -->
+    <div class="section">
+        <div class="greeting-text">
+            <strong>Дорогой Гость!</strong><br><br>
+            Мы рады сообщить Вам, что <strong>07.08.2026</strong> состоится самое главное торжество в нашей жизни — день нашей свадьбы!<br>
+            Приглашаем Вас разделить с нами радость этого незабываемого дня.<br>
+            <em>Сбор в 10:00, церемония в 12:00</em>
+        </div>
+    </div>
+
+    <!-- Расписание -->
+    <div class="section">
+        <div class="section-title">Свадебное расписание</div>
+        <div class="timeline">
+            <div class="timeline-item"><div class="timeline-time">12:00</div><div class="timeline-desc"><p>Торжественная регистрация брака</p><p>Английская набережная, 28 · ЗАГС Адмиралтейского района</p></div></div>
+            <div class="timeline-item"><div class="timeline-time">14:00</div><div class="timeline-desc"><p>Фуршет</p><p>Банкетный зал</p></div></div>
+            <div class="timeline-item"><div class="timeline-time">15:00</div><div class="timeline-desc"><p>Фотосессия</p><p>Банкетный зал</p></div></div>
+            <div class="timeline-item"><div class="timeline-time">17:00</div><div class="timeline-desc"><p>Праздничный банкет</p><p>Банкетный зал</p></div></div>
+            <div class="timeline-item"><div class="timeline-time">23:00</div><div class="timeline-desc"><p>Окончание праздничного дня</p><p>Терраса ресторана</p></div></div>
+        </div>
+    </div>
+
+    <!-- Дресс-код палитра -->
+    <div class="section">
+        <div class="section-title">Дресс-код · Палитра</div>
+        <p style="text-align:center; margin-bottom:15px;">Будем благодарны, если при выборе нарядов вы придержитесь следующей палитры:</p>
+        <div class="color-palette">
+            <div class="color-dot" style="background:#d9c2a7;"></div>
+            <div class="color-dot" style="background:#b78c6f;"></div>
+            <div class="color-dot" style="background:#efe0cf;"></div>
+            <div class="color-dot" style="background:#8f5e45;"></div>
+            <div class="color-dot" style="background:#c2aa92;"></div>
+        </div>
+    </div>
+
+    <!-- Форма подтверждения -->
+    <div class="section">
+        <div class="section-title">Подтверждение</div>
+        <p style="margin-bottom:20px;">Пожалуйста, подтвердите своё присутствие</p>
+        <form id="rsvpForm">
+            <div class="form-group">
+                <label>Ваше имя и фамилия</label>
+                <input type="text" placeholder="Например, Анна Смирнова" required>
+            </div>
+            <div class="form-group">
+                <label>Потребуется ли вам трансфер?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="transfer" value="no"> Нет</label>
+                    <label><input type="radio" name="transfer" value="only_there"> Только до торжества</label>
+                    <label><input type="radio" name="transfer" value="only_back"> Только после торжества</label>
+                    <label><input type="radio" name="transfer" value="both"> До и после торжества</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Какой алкоголь вы предпочитаете?</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" value="red"> Красное вино</label>
+                    <label><input type="checkbox" value="white"> Белое вино</label>
+                    <label><input type="checkbox" value="champagne"> Шампанское</label>
+                    <label><input type="checkbox" value="cognac"> Коньяк</label>
+                    <label><input type="checkbox" value="vodka"> Водка</label>
+                    <label><input type="checkbox" value="no_alco"> Не буду пить алкоголь</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Будет ли с вами на празднике ребенок?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="child" value="yes"> Да</label>
+                    <label><input type="radio" name="child" value="no"> Нет</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Особые пожелания / диета</label>
+                <input type="text" placeholder="Аллергии, вегетарианство и т.д.">
+            </div>
+            <button type="submit" class="submit-btn">✅ Отправить ответ</button>
+        </form>
+    </div>
+
+    <div class="footer">
+        С любовью, Екатерина & Кирилл
+    </div>
+</div>
+
+<script>
+    function updateTimer() {
+        const target = new Date(2026, 7, 7, 10, 0, 0).getTime();
+        const now = new Date().getTime();
+        const diff = target - now;
+        if (diff <= 0) return;
+        const days = Math.floor(diff / (1000*60*60*24));
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const minutes = Math.floor((diff % 3600000) / 60000);
+        const seconds = Math.floor((diff % 60000) / 1000);
+        document.getElementById('days').innerText = days < 10 ? '0'+days : days;
+        document.getElementById('hours').innerText = hours < 10 ? '0'+hours : hours;
+        document.getElementById('minutes').innerText = minutes < 10 ? '0'+minutes : minutes;
+        document.getElementById('seconds').innerText = seconds < 10 ? '0'+seconds : seconds;
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Спасибо! Ваш ответ отправлен. Мы свяжемся с вами.');
+    });
+</script>
+</body>
+</html>
